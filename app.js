@@ -1,96 +1,144 @@
-// Smooth reveal animation
+// Smooth Scroll Animation
 
-const observer = new IntersectionObserver((entries)=>{
-entries.forEach(entry=>{
+const observer = new IntersectionObserver((entries) => {
+
+entries.forEach((entry) => {
+
 if(entry.isIntersecting){
-entry.target.classList.add("show");
+
+entry.target.style.opacity = "1";
+entry.target.style.transform = "translateY(0)";
+
 }
+
 });
+
+},{
+threshold:0.1
 });
 
-document.querySelectorAll("section").forEach(section=>{
-observer.observe(section);
+document.querySelectorAll(
+".feature-card,.course-card,.stat-card,.testimonial-card,.faq-item"
+).forEach((el)=>{
+
+el.style.opacity="0";
+el.style.transform="translateY(50px)";
+el.style.transition="all .8s ease";
+
+observer.observe(el);
+
 });
 
-// Dynamic Year
+// Counter Animation
 
-const footer = document.querySelector("footer p");
+const counters = document.querySelectorAll(".stat-card h3");
 
-if(footer){
-footer.innerHTML =
-`© ${new Date().getFullYear()} BINARIYO AI. All Rights Reserved.`;
-}
+counters.forEach(counter=>{
 
-// Fake AI typing effect
+const updateCounter=()=>{
 
-const aiMessage = document.querySelector(".ai");
+const target = counter.innerText.replace(/\D/g,'');
 
-if(aiMessage){
+let count = +counter.getAttribute("data-count") || 0;
 
-const text =
-"Hi, I'm BINA AI. Your personal AI mentor.";
+const increment = target/80;
 
-aiMessage.innerHTML = "";
+if(count < target){
 
-let i = 0;
+count += increment;
 
-function type(){
+counter.setAttribute("data-count",count);
 
-if(i < text.length){
+counter.innerText=Math.ceil(count)+"+";
 
-aiMessage.innerHTML += text.charAt(i);
+setTimeout(updateCounter,20);
 
-i++;
+}else{
 
-setTimeout(type,40);
+counter.innerText=target+"+";
 
 }
 
+};
+
+updateCounter();
+
+});
+
+// Demo AI Chat
+
+const input = document.querySelector(".chat-input input");
+const button = document.querySelector(".chat-input button");
+const chatBox = document.querySelector(".chat-box");
+
+if(button){
+
+button.addEventListener("click",()=>{
+
+const text = input.value.trim();
+
+if(text==="") return;
+
+const userMessage = document.createElement("div");
+
+userMessage.classList.add("message","user");
+
+userMessage.innerText=text;
+
+chatBox.appendChild(userMessage);
+
+input.value="";
+
+chatBox.scrollTop=chatBox.scrollHeight;
+
+setTimeout(()=>{
+
+const aiMessage=document.createElement("div");
+
+aiMessage.classList.add("message","ai");
+
+aiMessage.innerText=
+"🤖 BINA AI Demo: Real Gemini AI integration will be connected soon.";
+
+chatBox.appendChild(aiMessage);
+
+chatBox.scrollTop=chatBox.scrollHeight;
+
+},1000);
+
+});
+
 }
 
-type();
+// Navbar Blur on Scroll
+
+window.addEventListener("scroll",()=>{
+
+const nav=document.querySelector(".navbar");
+
+if(window.scrollY > 50){
+
+nav.style.background="rgba(0,0,0,.5)";
+
+}else{
+
+nav.style.background="rgba(0,0,0,.2)";
 
 }
 
-// Floating mouse glow
+});
 
-const glow = document.createElement("div");
-
-glow.style.position = "fixed";
-glow.style.width = "250px";
-glow.style.height = "250px";
-glow.style.borderRadius = "50%";
-glow.style.pointerEvents = "none";
-glow.style.background =
-"radial-gradient(circle, rgba(0,212,255,.15), transparent 70%)";
-glow.style.transform = "translate(-50%,-50%)";
-glow.style.zIndex = "-1";
-
-document.body.appendChild(glow);
+// Floating Glow Effect
 
 document.addEventListener("mousemove",(e)=>{
 
-glow.style.left = e.clientX + "px";
-glow.style.top = e.clientY + "px";
+const glow=document.querySelector(".background-glow");
 
-});
+if(glow){
 
-// Hero buttons
+glow.style.left=(e.clientX/10)+"px";
+glow.style.top=(e.clientY/10)+"px";
 
-const buttons = document.querySelectorAll("button");
-
-buttons.forEach(btn=>{
-
-btn.addEventListener("mouseenter",()=>{
-
-btn.style.transform = "translateY(-3px)";
-
-});
-
-btn.addEventListener("mouseleave",()=>{
-
-btn.style.transform = "translateY(0px)";
-
-});
+}
 
 });
